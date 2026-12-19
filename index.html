@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Papa's Board</title>
+<link rel="stylesheet" href="assets/icons/phosphor.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f3ee">
+</head>
+<body>
+<div class="app">
+  <header><button class="back" id="back" hidden><i class="ph-bold ph-arrow-left" aria-hidden="true"></i><span>वापस<small>Back</small></span></button><div id="spacer"></div><h1 id="title">बात करने के लिए<small>Communication board</small></h1><div class="quick"><button data-quick="yes">हाँ<small>Yes</small></button><button data-quick="no">नहीं<small>No</small></button></div></header>
+  <main>
+    <div id="grid" class="grid home" aria-label="Categories"></div>
+    <nav class="controls" id="controls" hidden aria-label="Card pages"><button class="page-nav" id="prev"><i class="ph-bold ph-arrow-left" aria-hidden="true"></i> पिछला · Previous</button><div class="page-label" id="pageLabel"></div><button class="page-nav" id="next">अगला · Next <i class="ph-bold ph-arrow-right" aria-hidden="true"></i></button></nav>
+  </main>
+  <section class="message" aria-label="Selected communication cards">
+    <div><p class="message-title">चुने हुए शब्द · Selected words</p><div class="selected-list" id="selectedList" aria-live="polite"></div></div>
+    <div class="message-actions"><button class="small-action" id="editFamily">परिवार जोड़ें <small>Family cards</small></button><button class="small-action" id="undo">हटाएँ <small>Undo</small></button><button class="small-action" id="clear">साफ़ करें <small>Clear</small></button></div>
+  </section>
+</div>
+
+<dialog id="familyDialog" aria-labelledby="familyTitle">
+  <div class="dialog-head"><h2 id="familyTitle">परिवार के कार्ड · Family cards</h2><button class="small-action" id="closeFamily">बंद करें · Close</button></div>
+  <p>Names and photos are stored on this device.</p>
+  <div id="familyCards" class="family-cards"></div>
+  <form id="personForm">
+    <label>हिंदी नाम · Hindi name <input id="personHindi" name="hindi" required placeholder="मम्मी"></label>
+    <label>English name <input id="personEnglish" name="english" required placeholder="Mummy"></label>
+    <label>तस्वीर · Photo <input id="personPhoto" type="file" accept="image/*"></label>
+    <button class="back" type="submit">जोड़ें · Add card</button>
+    <p id="familyStatus" role="status"></p>
+  </form>
+</dialog>
+<script src="cards.js"></script>
+<script src="app.js"></script>
+</body></html>

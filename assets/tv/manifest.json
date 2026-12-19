@@ -1,0 +1,74 @@
+[
+  {
+    "name": "Aaj Tak",
+    "file": "aaj-tak-full.png",
+    "source": "https://akm-img-a-in.tosshub.com/aajtak/resource/img/aajtak-logo-153X116-v2.png",
+    "site": "https://aajtak.in"
+  },
+  {
+    "name": "India TV",
+    "file": "india-tv-full.png",
+    "source": "https://static.indiatvnews.com/images/indiatv-logo-600x60.png",
+    "site": "https://indiatvnews.com"
+  },
+  {
+    "name": "Republic Bharat",
+    "file": "republic-bharat.svg",
+    "source": "https://static.republicworld.com/assets/images/republic-logo-bharat.svg",
+    "site": "https://republicbharat.com"
+  },
+  {
+    "name": "Republic TV",
+    "file": "republic-tv.svg",
+    "source": "https://static.republicworld.com/assets/images/republic-logo2.svg",
+    "site": "https://republicworld.com"
+  },
+  {
+    "name": "CNBC Awaaz",
+    "file": "cnbc-awaaz.svg",
+    "source": "https://hindi.cnbctv18.com/static/images/cnbc-new-logo/cnbc-awaaz-livetv.svg",
+    "site": "https://hindi.cnbctv18.com"
+  },
+  {
+    "name": "Zee Business",
+    "file": "zee-business-full.png",
+    "source": "https://dtil.tmsimg.com/assets/GNLZZGG00230YYJ.png?lock=720x540",
+    "site": "https://zeebiz.com"
+  },
+  {
+    "name": "News18 India",
+    "file": "news18-india-full.png",
+    "source": "https://images.news18.com/ibnkhabar/uploads/2021/08/News18_Hindi_logo_1600x900.png",
+    "site": "https://hindi.news18.com"
+  },
+  {
+    "name": "Times Now Navbharat",
+    "file": "times-now-navbharat-new.png",
+    "source": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW_NAVBHARAT_HD/images/LOGO_HD/image.png",
+    "site": "https://timesnownavbharat.com"
+  },
+  {
+    "name": "TV9 Bharatvarsh",
+    "file": "tv9-bharatvarsh-full.svg",
+    "source": "https://static.tv9hindi.com/images/TV9-Hindi-Logo.svg",
+    "site": "https://tv9hindi.com"
+  },
+  {
+    "name": "WION",
+    "file": "wion-full.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:WION_news_Logo.svg",
+    "site": "https://wionews.com"
+  },
+  {
+    "name": "The Palki Sharma Show · IGR",
+    "file": "palki-show.jpg",
+    "source": "https://www.youtube.com/watch?v=Cehd-OFqd5c",
+    "site": "https://indiaglobalreview.com"
+  },
+  {
+    "name": "YouTube",
+    "file": "youtube.png",
+    "source": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
+    "site": "https://youtube.com"
+  }
+]

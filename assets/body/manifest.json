@@ -1,0 +1,72 @@
+[
+  {
+    "name": "Head",
+    "file": "head.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Eyes",
+    "file": "eyes.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Throat",
+    "file": "throat.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Chest",
+    "file": "chest.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Stomach",
+    "file": "stomach.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Back",
+    "file": "back.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Hands",
+    "file": "hands.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Legs",
+    "file": "legs.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Thigh",
+    "file": "thigh.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Feet",
+    "file": "feet.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Pain",
+    "file": "pain.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Itching",
+    "file": "itching.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Discomfort",
+    "file": "discomfort.svg",
+    "source": "Original schematic illustration"
+  },
+  {
+    "name": "Burning",
+    "file": "burning.svg",
+    "source": "Original schematic illustration"
+  }
+]
