@@ -14,7 +14,10 @@ const editFamily = $('editFamily');
 const familyDialog = $('familyDialog');
 const people = categories.find(group => group.id === 'people');
 const defaultPeople = [...people.items];
-function cardsPerPage() { return category?.id === "places" ? 8 : category?.textOnly ? 6 : 3; }
+function cardsPerPage() {
+  const limits = { people: 12, tv: 12, body: 15, needs: 16, places: 8, conversation: 15 };
+  return limits[category?.id] || 6;
+}
 const storageKey = 'papa-board-family-v1';
 let category = null;
 let page = 0;
@@ -25,13 +28,24 @@ let swipeUntil = 0;
 let personalPeople = loadPeople();
 
 function loadPeople() {
-  try { return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
-  catch { return []; }
+  try {
+    const cards = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    return cards.map(card => card.en.toLowerCase() === 'rina' ? { ...card, en: 'Reena' } : card);
+  } catch { return []; }
+}
+
+function personKey(name) {
+  const normalized = name.toLowerCase().trim().replace(/[^a-z0-9]/g, '').replace(/^dr/, '').replace(/attendant$/, '');
+  return normalized === 'rina' ? 'reena' : normalized;
 }
 
 function updatePeople() {
-  const customNames = new Set(personalPeople.map(person => person.en.toLowerCase()));
-  people.items = [...personalPeople, ...defaultPeople.filter(person => !customNames.has(person.en.toLowerCase()))];
+  const customByName = new Map(personalPeople.map(person => [personKey(person.en), person]));
+  const defaultNames = new Set(defaultPeople.map(person => personKey(person.en)));
+  people.items = [...defaultPeople.map(person => {
+    const custom = customByName.get(personKey(person.en));
+    return custom ? { ...person, image: custom.image, textOnly: !custom.image } : person;
+  }), ...personalPeople.filter(person => !defaultNames.has(personKey(person.en)))];
 }
 
 function icon(name) {
@@ -46,6 +60,8 @@ function imageFor(card, compact = false) {
     const image = document.createElement('img');
     image.src = card.image;
     image.alt = '';
+    if (card.logoFit) image.style.objectFit = card.logoFit;
+    if (card.logoZoom) image.style.transform = `scale(${card.logoZoom})`;
     if (compact) image.className = 'chip-image';
     image.addEventListener('error', () => image.replaceWith(icon(card.icon)), { once: true });
     return image;
@@ -81,7 +97,7 @@ function makeCard(card) {
   const button = document.createElement('button');
   button.className = 'card';
   button.type = 'button';
-  const textOnly = !category || card.textOnly || category.textOnly;
+  const textOnly = !category || card.textOnly || category.textOnly || (category.id === 'people' && !card.image);
   button.classList.toggle('text-card', Boolean(textOnly));
   button.classList.toggle('home-card', !category);
   if (category) {
@@ -95,15 +111,18 @@ function makeCard(card) {
   const hindi = document.createElement('span');
   hindi.className = 'hi';
   hindi.lang = 'hi';
-  hindi.textContent = card.hi;
+  hindi.textContent = card.roleHi ? `${card.hi} · ${card.roleHi}` : card.hi;
   const english = document.createElement('span');
   english.className = 'en';
-  english.textContent = card.en;
+  english.textContent = card.role ? `${card.en} · ${card.role}` : card.en;
   const check = document.createElement('span');
   check.className = 'check';
   check.append(icon('check'));
+  const label = document.createElement('div');
+  label.className = 'card-label';
+  label.append(hindi, english);
   if (!textOnly) button.append(makeVisual(card));
-  button.append(hindi, english, check);
+  button.append(label, check);
   button.addEventListener('click', () => {
     if (Date.now() < swipeUntil) return;
     if (category) select(card);
@@ -122,6 +141,7 @@ function render() {
   grid.classList.toggle('home', !category);
   grid.classList.toggle('text-grid', Boolean(category?.textOnly));
   grid.classList.toggle('places-grid', category?.id === 'places');
+  grid.dataset.category = category?.id || 'home';
   back.hidden = !category;
   spacer.hidden = Boolean(category);
   controls.hidden = !category || category.items.length <= cardsPerPage();
@@ -146,6 +166,7 @@ function render() {
 }
 
 function renderSelected() {
+  selectedList.closest('.message').classList.toggle('is-empty', selected.length === 0);
   selectedList.replaceChildren();
   if (!selected.length) {
     const empty = document.createElement('div');
@@ -160,7 +181,7 @@ function renderSelected() {
       const labels = document.createElement('span');
       labels.textContent = card.hi;
       const english = document.createElement('small');
-      english.textContent = card.en;
+      english.textContent = card.role ? `${card.en} · ${card.role}` : card.en;
       labels.append(english);
       if (card.textOnly) {
         // Text is the complete communication cue for this card.
@@ -275,8 +296,9 @@ $('personForm').addEventListener('submit', async event => {
   status.textContent = 'Saving…';
   try {
     const image = await resizedPhoto($('personPhoto').files[0]);
-    const card = { id: `person-${Date.now()}-${Math.random().toString(36).slice(2,8)}`, hi: hindi, en: english, icon: 'user', image };
-    const updated = [...personalPeople, card];
+    const previous = personalPeople.find(person => personKey(person.en) === personKey(english));
+    const card = { id: previous?.id || `person-${Date.now()}-${Math.random().toString(36).slice(2,8)}`, hi: hindi, en: english, icon: 'user', image: image || previous?.image };
+    const updated = [...personalPeople.filter(person => personKey(person.en) !== personKey(english)), card];
     localStorage.setItem(storageKey, JSON.stringify(updated));
     personalPeople = updated;
     status.textContent = 'कार्ड जोड़ा गया · Card added';
@@ -288,5 +310,5 @@ $('personForm').addEventListener('submit', async event => {
 
 render();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js?v=3').catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=4').catch(() => {});
 }

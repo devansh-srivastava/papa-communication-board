@@ -112,3 +112,87 @@ dialog::backdrop { background: #233c4380; }
 
 /* Show all seven familiar places on one screen when held horizontally. */
 @media (orientation: landscape) { .grid.places-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } .places-grid .text-card .hi { font-size: clamp(25px, 4.8dvh, 37px); } .places-grid .text-card .en { font-size: clamp(15px, 2.9dvh, 21px); } }
+
+/* Compact communication boards: each complete group fits the iPad landscape screen. */
+.card { grid-template-rows: minmax(0,1fr) auto; }
+.card.text-card { grid-template-rows: auto; }
+.card-label { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; min-width: 0; }
+.card-label .hi, .card-label .en { display: block; }
+.card:not(.text-card) .card-label { position: relative; z-index: 1; }
+@media (orientation: landscape) {
+  .grid[data-category="tv"], .grid[data-category="people"] {
+    grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); gap: 9px;
+  }
+  .grid[data-category="body"] {
+    grid-template-columns: repeat(5,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); gap: 9px;
+  }
+  .grid[data-category="needs"] {
+    grid-template-columns: repeat(4,minmax(0,1fr)); grid-template-rows: repeat(4,minmax(0,1fr)); gap: 9px;
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"], .grid[data-category="needs"]) .card {
+    border-radius: 12px; padding: 7px; gap: 2px; overflow: hidden;
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"]) .card:not(.text-card) {
+    grid-template-rows: minmax(0,1fr) auto;
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"]) .card:not(.text-card) .card-label {
+    background: rgba(255,255,255,.94); border-radius: 6px; padding: 3px 3px 1px; margin-top: -6px; gap: 1px;
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"]) .card:not(.text-card).selected .card-label {
+    background: var(--selected);
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"]) .card:not(.text-card) .hi {
+    font-size: clamp(18px, 3.35dvh, 25px); line-height: 1.19;
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"]) .card:not(.text-card) .en {
+    font-size: clamp(12px, 2.1dvh, 17px); line-height: 1.15;
+  }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="people"]) .card .ill {
+    max-height: none; width: 100%; height: 100%; min-height: 0; align-self: stretch; border-radius: 8px;
+  }
+  :is(.grid[data-category="body"], .grid[data-category="people"]) .card .ill.sheet {
+    height: 100%; width: auto; aspect-ratio: 1; max-height: 100%; max-width: 100%; align-self: center;
+  }
+  .grid[data-category="people"] .text-card .hi { font-size: clamp(22px, 4.1dvh, 34px); }
+  .grid[data-category="people"] .text-card .en { font-size: clamp(14px, 2.6dvh, 20px); }
+  .grid[data-category="needs"] .card:not(.text-card) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); grid-template-rows: minmax(0,1fr); gap: 5px;
+  }
+  .grid[data-category="needs"] .card:not(.text-card) .ill { width: 100%; height: 100%; max-height: none; border-radius: 7px; }
+  .grid[data-category="needs"] .card:not(.text-card) .ill.sheet { width: auto; height: auto; aspect-ratio: 1; max-width: 100%; max-height: 100%; align-self: center; justify-self: center; }
+  .grid[data-category="needs"] .card-label { gap: 3px; }
+  .grid[data-category="needs"] .card .hi { font-size: clamp(16px, 3.1dvh, 24px); line-height: 1.22; }
+  .grid[data-category="needs"] .card .en { font-size: clamp(12px, 2.2dvh, 16px); line-height: 1.2; }
+  :is(.grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="needs"], .grid[data-category="people"]) .check { top: 5px; right: 5px; width: 25px; height: 25px; font-size: 16px; z-index: 2; }
+}
+/* Keep text and media together when used in portrait, while allowing normal scrolling. */
+@media (orientation: portrait) and (max-width: 720px) {
+  .grid[data-category="tv"], .grid[data-category="body"], .grid[data-category="needs"], .grid[data-category="people"] { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: none; grid-auto-rows: minmax(160px,auto); }
+}
+@media (orientation: landscape) {
+  .grid[data-category="tv"] .card .ill { display: flex; position: relative; align-items: center; justify-content: center; }
+  .grid[data-category="tv"] .card .ill img { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; min-height: 0; object-position: center; }
+  .grid[data-category="needs"] .card:not(.text-card) .ill.sheet { width: min(100%, 13dvh); height: min(100%, 13dvh); max-width: 100%; max-height: 100%; }
+}
+@media (orientation: landscape) {
+  .grid[data-category="tv"] { grid-template-columns: repeat(6,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
+  .grid[data-category="body"] { grid-template-columns: repeat(7,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
+  .grid[data-category="people"] { grid-template-columns: repeat(5,minmax(0,1fr)); grid-template-rows: repeat(2,minmax(0,1fr)); }
+  .grid[data-category="people"]:has(.card:nth-child(11)) { grid-template-rows: repeat(3,minmax(0,1fr)); }
+  .grid[data-category="tv"] .card:not(.text-card) .hi { font-size: clamp(17px, 3.05dvh, 23px); }
+  .grid[data-category="body"] .card .ill.sheet { width: min(100%, 24dvh); height: min(100%, 24dvh); }
+}
+@media (orientation: landscape) {
+  .grid[data-category="body"] .card .ill.sheet { width: min(100%, 24dvh); height: auto; aspect-ratio: 1; max-height: 100%; align-self: center; }
+}
+
+.message.is-empty { min-height: 56px; padding: 6px 12px; }
+.message.is-empty .message-title { display: none; }
+.message.is-empty .selected-list { min-height: 38px; }
+.message.is-empty #undo, .message.is-empty #clear { display: none; }
+@media (orientation: landscape) {
+  .grid[data-category="conversation"] { grid-template-columns: repeat(5,minmax(0,1fr)); grid-template-rows: repeat(3,minmax(0,1fr)); gap: 9px; }
+  .grid[data-category="conversation"] .card { border-radius: 12px; padding: 9px; }
+  .grid[data-category="conversation"] .hi { font-size: clamp(24px,4.6dvh,34px); }
+  .grid[data-category="conversation"] .en { font-size: clamp(14px,2.7dvh,20px); }
+}

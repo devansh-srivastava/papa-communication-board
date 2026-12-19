@@ -8,54 +8,78 @@ const categories = [
     "ink": "#37634f",
     "items": [
       {
-        "hi": "रीना",
-        "en": "Rina",
+        "id": "people-devansh",
+        "hi": "देवांश",
+        "en": "Devansh",
         "icon": "user",
-        "id": "people-rina",
         "textOnly": true
       },
       {
-        "hi": "परिवार",
-        "en": "Family",
-        "icon": "users",
-        "id": "people-family",
+        "id": "people-reena",
+        "hi": "रीना",
+        "en": "Reena",
+        "icon": "user",
         "textOnly": true
       },
       {
-        "hi": "डॉक्टर",
-        "en": "Doctor",
-        "icon": "stethoscope",
-        "id": "people-doctor",
-        "sheet": [
-          1,
-          0
-        ],
-        "sheetImage": "assets/people-roles.png",
-        "sheetGrid": 4
+        "id": "people-soumya",
+        "hi": "सौम्या",
+        "en": "Soumya",
+        "icon": "user",
+        "textOnly": true
       },
       {
-        "hi": "अटेंडेंट",
-        "en": "Attendant",
-        "icon": "hand-heart",
-        "id": "people-attendant",
-        "sheet": [
-          2,
-          0
-        ],
-        "sheetImage": "assets/people-roles.png",
-        "sheetGrid": 4
+        "id": "people-nimesha",
+        "hi": "निमेशा",
+        "en": "Nimesha",
+        "icon": "user",
+        "textOnly": true
       },
       {
-        "hi": "नर्स",
-        "en": "Nurse",
-        "icon": "first-aid",
-        "sheet": [
-          3,
-          0
-        ],
-        "id": "people-nurse",
-        "sheetImage": "assets/people-roles.png",
-        "sheetGrid": 4
+        "id": "people-ashwin",
+        "hi": "अश्विन",
+        "en": "Ashwin",
+        "icon": "user",
+        "textOnly": true
+      },
+      {
+        "id": "people-shubhanshu",
+        "hi": "शुभांशु",
+        "en": "Shubhanshu",
+        "icon": "user",
+        "textOnly": true
+      },
+      {
+        "id": "people-akshay",
+        "hi": "अक्षय",
+        "en": "Akshay",
+        "icon": "user",
+        "textOnly": true,
+        "role": "Attendant",
+        "roleHi": "अटेंडेंट"
+      },
+      {
+        "id": "people-manoj",
+        "hi": "मनोज",
+        "en": "Manoj",
+        "icon": "user",
+        "textOnly": true,
+        "role": "Attendant",
+        "roleHi": "अटेंडेंट"
+      },
+      {
+        "id": "people-dr-kamakshi",
+        "hi": "डॉ. कामाक्षी",
+        "en": "Dr Kamakshi",
+        "icon": "user",
+        "textOnly": true
+      },
+      {
+        "id": "people-dr-ankit-sinha",
+        "hi": "डॉ. अंकित सिन्हा",
+        "en": "Dr Ankit Sinha",
+        "icon": "user",
+        "textOnly": true
       }
     ],
     "textOnly": false
@@ -195,21 +219,24 @@ const categories = [
         "en": "Aaj Tak",
         "icon": "television",
         "image": "assets/tv/aajtak.jpg",
-        "id": "tv-aaj-tak"
+        "id": "tv-aaj-tak",
+        "logoZoom": 1.16
       },
       {
         "hi": "इंडिया टीवी",
         "en": "India TV",
         "icon": "television",
         "image": "assets/tv/indiatv.jpg",
-        "id": "tv-india-tv"
+        "id": "tv-india-tv",
+        "logoFit": "cover"
       },
       {
         "hi": "रिपब्लिक भारत",
         "en": "Republic Bharat",
         "icon": "television",
         "image": "assets/tv/republicbharat.jpg",
-        "id": "tv-republic-bharat"
+        "id": "tv-republic-bharat",
+        "logoFit": "cover"
       },
       {
         "hi": "रिपब्लिक टीवी",
@@ -223,28 +250,32 @@ const categories = [
         "en": "CNBC Awaaz",
         "icon": "television",
         "image": "assets/tv/cnbcawaaz.jpg",
-        "id": "tv-cnbc-awaaz"
+        "id": "tv-cnbc-awaaz",
+        "logoZoom": 1.12
       },
       {
         "hi": "ज़ी बिज़नेस",
         "en": "Zee Business",
         "icon": "television",
         "image": "assets/tv/zeebusiness.jpg",
-        "id": "tv-zee-business"
+        "id": "tv-zee-business",
+        "logoFit": "cover"
       },
       {
         "hi": "न्यूज़18 इंडिया",
         "en": "News18 India",
         "icon": "television",
         "image": "assets/tv/news18india.jpg",
-        "id": "tv-news18-india"
+        "id": "tv-news18-india",
+        "logoZoom": 1.18
       },
       {
         "hi": "टाइम्स नाउ नवभारत",
         "en": "Times Now Navbharat",
         "icon": "television",
         "image": "assets/tv/timesnownavbharat.jpg",
-        "id": "tv-times-now-navbharat"
+        "id": "tv-times-now-navbharat",
+        "logoZoom": 1.05
       },
       {
         "hi": "टीवी9 भारतवर्ष",
@@ -272,7 +303,8 @@ const categories = [
         "en": "YouTube",
         "icon": "youtube-logo",
         "image": "assets/tv/youtube.jpg",
-        "id": "tv-youtube"
+        "id": "tv-youtube",
+        "logoZoom": 1.12
       }
     ],
     "textOnly": false
@@ -562,7 +594,12 @@ const categories = [
         "en": "Turn me",
         "icon": "arrows-left-right",
         "id": "needs-turn-me",
-        "textOnly": true
+        "sheet": [
+          0,
+          0
+        ],
+        "sheetImage": "assets/needs-actions.png",
+        "sheetGrid": 2
       },
       {
         "hi": "तकिया ठीक करो",
@@ -591,11 +628,11 @@ const categories = [
         "en": "Feeling hot",
         "icon": "thermometer-hot",
         "sheet": [
-          0,
+          1,
           0
         ],
-        "sheetImage": "assets/extra-needs.png",
-        "sheetGrid": 3,
+        "sheetImage": "assets/needs-actions.png",
+        "sheetGrid": 2,
         "id": "needs-feeling-hot"
       },
       {
@@ -603,11 +640,11 @@ const categories = [
         "en": "Feeling cold",
         "icon": "thermometer-cold",
         "sheet": [
-          1,
-          0
+          0,
+          1
         ],
-        "sheetImage": "assets/extra-needs.png",
-        "sheetGrid": 3,
+        "sheetImage": "assets/needs-actions.png",
+        "sheetGrid": 2,
         "id": "needs-feeling-cold"
       },
       {
@@ -683,11 +720,11 @@ const categories = [
         "en": "Help",
         "icon": "hand-heart",
         "sheet": [
-          2,
-          2
+          1,
+          1
         ],
-        "sheetImage": "assets/extra-needs.png",
-        "sheetGrid": 3,
+        "sheetImage": "assets/needs-actions.png",
+        "sheetGrid": 2,
         "id": "needs-help"
       }
     ],

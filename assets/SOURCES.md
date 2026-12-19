@@ -10,3 +10,5 @@ TV channel brand logos and the Palki Sharma Show thumbnail are used as visual id
 
 - `people-roles.png`: fictional doctor, attendant and nurse photographs for generic roles.
 - Television identifiers refreshed from the official channel avatars and the December 18, 2026 Palki Sharma Show thumbnail; see `tv/manifest.json`.
+
+- `needs-actions.png`: generated fictional scenes representing turning to the side, feeling hot, feeling cold, and asking for help.
