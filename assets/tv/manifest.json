@@ -1,74 +1,86 @@
 [
   {
     "name": "Aaj Tak",
-    "file": "aaj-tak-full.png",
-    "source": "https://akm-img-a-in.tosshub.com/aajtak/resource/img/aajtak-logo-153X116-v2.png",
-    "site": "https://aajtak.in"
+    "file": "aajtak.jpg",
+    "source": "https://www.youtube.com/@aajtak",
+    "imageSource": "https://yt3.googleusercontent.com/e8YzAY8Y5P2a068WGiccAx5gJVZjHtVDnJdKoEkp6vMNSy_LzV8kN7Bn8gRIdOf57y8puxwqOpM=s900-c-k-c0x00ffffff-no-rj",
+    "title": "Aaj Tak - YouTube"
   },
   {
     "name": "India TV",
-    "file": "india-tv-new.png",
-    "source": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_INDIA_TV/images/LOGO_HD/image.png",
-    "site": "https://indiatvnews.com"
+    "file": "indiatv.jpg",
+    "source": "https://www.youtube.com/@indiatv",
+    "imageSource": "https://yt3.googleusercontent.com/8VL4gMfdN2DAnnsyEHUkwxjzIIAs5DcoTeYRQLvS3ExNPu1Op0YsdhY9664A-FXNGScHRKoe=s900-c-k-c0x00ffffff-no-rj",
+    "title": "IndiaTV - YouTube"
   },
   {
     "name": "Republic Bharat",
-    "file": "republic-bharat.svg",
-    "source": "https://static.republicworld.com/assets/images/republic-logo-bharat.svg",
-    "site": "https://republicbharat.com"
+    "file": "republicbharat.jpg",
+    "source": "https://www.youtube.com/@republicbharat",
+    "imageSource": "https://yt3.googleusercontent.com/AOhO1dXA-M9oWrImpl0WIB5FeH2ufehId3l7oT4Hs-_t-dMtG-jxtQyIKdYmbipR36xXkZSb=s900-c-k-c0x00ffffff-no-rj",
+    "title": "Republic Bharat - YouTube"
   },
   {
     "name": "Republic TV",
-    "file": "republic-tv.svg",
-    "source": "https://static.republicworld.com/assets/images/republic-logo2.svg",
-    "site": "https://republicworld.com"
+    "file": "republicworld.jpg",
+    "source": "https://www.youtube.com/@republicworld",
+    "imageSource": "https://yt3.googleusercontent.com/FrAieGazV-tntIEPk5M9HbnKOSaWr1UKGBucScJyiHlLNBNQq4H41yWFGCKUDMptraHC0NP7UvA=s900-c-k-c0x00ffffff-no-rj",
+    "title": "Republic World - YouTube"
   },
   {
     "name": "CNBC Awaaz",
-    "file": "cnbc-awaaz.svg",
-    "source": "https://hindi.cnbctv18.com/static/images/cnbc-new-logo/cnbc-awaaz-livetv.svg",
-    "site": "https://hindi.cnbctv18.com"
+    "file": "cnbcawaaz.jpg",
+    "source": "https://www.youtube.com/@cnbcawaaz",
+    "imageSource": "https://yt3.googleusercontent.com/WtM9ZMpGO79fza5Bd0A51JOjsm6rX6_aNMZdw6m1hTv8viMWJo5nvHzWxHg8auRkelGPkCDHCSw=s900-c-k-c0x00ffffff-no-rj",
+    "title": "CNBC Awaaz. - YouTube"
   },
   {
     "name": "Zee Business",
-    "file": "zee-business-full.png",
-    "source": "https://dtil.tmsimg.com/assets/GNLZZGG00230YYJ.png?lock=720x540",
-    "site": "https://zeebiz.com"
+    "file": "zeebusiness.jpg",
+    "source": "https://www.youtube.com/@zeebusiness",
+    "imageSource": "https://yt3.googleusercontent.com/sxHEe-On1euLaHO6gssZiJXWQpRgjy7duGBWC9qPmDEul_AfSvthGaGOc3uRZEhTUchMBEOJlp0=s900-c-k-c0x00ffffff-no-rj",
+    "title": "Zee Business - YouTube"
   },
   {
     "name": "News18 India",
-    "file": "news18-india-full.png",
-    "source": "https://images.news18.com/ibnkhabar/uploads/2021/08/News18_Hindi_logo_1600x900.png",
-    "site": "https://hindi.news18.com"
+    "file": "news18india.jpg",
+    "source": "https://www.youtube.com/@news18india",
+    "imageSource": "https://yt3.googleusercontent.com/-9rj5xq11503L40XuWcrzpG5yogC9Jc8novQEqGgY1bzmnN9sGrvFQbnpz6JmwS6N7FqqdV-=s900-c-k-c0x00ffffff-no-rj",
+    "title": "News18 India - YouTube"
   },
   {
     "name": "Times Now Navbharat",
-    "file": "times-now-navbharat-new.png",
-    "source": "https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_TIMES_NOW_NAVBHARAT_HD/images/LOGO_HD/image.png",
-    "site": "https://timesnownavbharat.com"
+    "file": "timesnownavbharat.jpg",
+    "source": "https://www.youtube.com/@timesnownavbharat",
+    "imageSource": "https://yt3.googleusercontent.com/ww29cixBbXhsOQVJOqbKZxgbrXcAmIrdcNV76W305TDatmZ6WiTkJDE-FDmMXLIkwRe9dT28Rg=s900-c-k-c0x00ffffff-no-rj",
+    "title": "Times Now Navbharat - YouTube"
   },
   {
     "name": "TV9 Bharatvarsh",
-    "file": "tv9-bharatvarsh-full.svg",
-    "source": "https://static.tv9hindi.com/images/TV9-Hindi-Logo.svg",
-    "site": "https://tv9hindi.com"
+    "file": "tv9bharatvarsh.jpg",
+    "source": "https://www.youtube.com/@tv9bharatvarsh",
+    "imageSource": "https://yt3.googleusercontent.com/F57JVOMEllFYGTb4-JrupgCdIXyET4r5JbWOcDdyDd8K4HUxadP_fgwqRshQj32Ifjso_8gnqVA=s900-c-k-c0x00ffffff-no-rj",
+    "title": "TV9 Bharatvarsh - YouTube"
   },
   {
     "name": "WION",
-    "file": "wion-full.svg",
-    "source": "https://commons.wikimedia.org/wiki/File:WION_news_Logo.svg",
-    "site": "https://wionews.com"
+    "file": "wion.jpg",
+    "source": "https://www.youtube.com/channel/UC_gUM8rL-Lrg6O3adPW9K1g",
+    "imageSource": "https://yt3.googleusercontent.com/evxeFzRem76hjPRh_S_B5MvjNhl4yKjSrIzmvwFx3nyEWHBOPHA4jTum6Yys3HRR0IvYmWud=s900-c-k-c0x00ffffff-no-rj",
+    "title": "WION - YouTube"
   },
   {
     "name": "The Palki Sharma Show · IGR",
-    "file": "palki-show.jpg",
-    "source": "https://www.youtube.com/watch?v=Cehd-OFqd5c",
-    "site": "https://indiaglobalreview.com"
+    "file": "palki-latest.jpg",
+    "source": "https://www.youtube.com/watch?v=XCPOUjXIF1E",
+    "imageSource": "https://i.ytimg.com/vi/XCPOUjXIF1E/hqdefault.jpg",
+    "title": "India Global Review - YouTube"
   },
   {
     "name": "YouTube",
-    "file": "youtube.png",
-    "source": "https://www.google.com/s2/favicons?domain=youtube.com&sz=128",
-    "site": "https://youtube.com"
+    "file": "youtube.jpg",
+    "source": "https://www.youtube.com/@youtube",
+    "imageSource": "https://yt3.googleusercontent.com/dGNn7Pvba_vNjZOsQ7mgIBxiRipRV6hresM8ZsYP3fwvEBULYUip7cXyBUa3nx0HK7OwCRYd4w=s900-c-k-c0x00ffffff-no-rj",
+    "title": "YouTube - YouTube"
   }
 ]

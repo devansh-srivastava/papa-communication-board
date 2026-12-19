@@ -7,3 +7,6 @@ The three photographic contact sheets are original AI-generated illustrations fo
 - `extra-needs.png`: distinct hospital and everyday objects for hot, cold, pillow, urine, stool, cleaning, calling, doctor, and help, in a 3×3 sheet.
 
 TV channel brand logos and the Palki Sharma Show thumbnail are used as visual identifiers for communication. Sources are listed in `tv/manifest.json`. The channel logos belong to their respective owners. `body/manifest.json` describes original schematic illustrations.
+
+- `people-roles.png`: fictional doctor, attendant and nurse photographs for generic roles.
+- Television identifiers refreshed from the official channel avatars and the December 18, 2026 Palki Sharma Show thumbnail; see `tv/manifest.json`.

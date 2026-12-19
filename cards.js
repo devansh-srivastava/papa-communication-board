@@ -8,40 +8,42 @@ const categories = [
     "ink": "#37634f",
     "items": [
       {
-        "hi": "मम्मी",
-        "en": "Mummy",
+        "hi": "रीना",
+        "en": "Rina",
         "icon": "user",
-        "id": "people-mummy"
+        "id": "people-rina",
+        "textOnly": true
       },
       {
         "hi": "परिवार",
         "en": "Family",
         "icon": "users",
-        "id": "people-family"
+        "id": "people-family",
+        "textOnly": true
       },
       {
         "hi": "डॉक्टर",
         "en": "Doctor",
         "icon": "stethoscope",
+        "id": "people-doctor",
         "sheet": [
           1,
-          2
+          0
         ],
-        "sheetImage": "assets/extra-needs.png",
-        "sheetGrid": 3,
-        "id": "people-doctor"
+        "sheetImage": "assets/people-roles.png",
+        "sheetGrid": 4
       },
       {
         "hi": "अटेंडेंट",
         "en": "Attendant",
         "icon": "hand-heart",
+        "id": "people-attendant",
         "sheet": [
           2,
-          2
+          0
         ],
-        "sheetImage": "assets/extra-needs.png",
-        "sheetGrid": 3,
-        "id": "people-attendant"
+        "sheetImage": "assets/people-roles.png",
+        "sheetGrid": 4
       },
       {
         "hi": "नर्स",
@@ -49,11 +51,14 @@ const categories = [
         "icon": "first-aid",
         "sheet": [
           3,
-          3
+          0
         ],
-        "id": "people-nurse"
+        "id": "people-nurse",
+        "sheetImage": "assets/people-roles.png",
+        "sheetGrid": 4
       }
-    ]
+    ],
+    "textOnly": false
   },
   {
     "id": "conversation",
@@ -67,55 +72,64 @@ const categories = [
         "hi": "क्या हुआ?",
         "en": "What happened?",
         "icon": "question",
-        "id": "conversation-what-happened"
+        "id": "conversation-what-happened",
+        "textOnly": true
       },
       {
         "hi": "कहाँ?",
         "en": "Where?",
         "icon": "map-pin",
-        "id": "conversation-where"
+        "id": "conversation-where",
+        "textOnly": true
       },
       {
         "hi": "कब?",
         "en": "When?",
         "icon": "clock",
-        "id": "conversation-when"
+        "id": "conversation-when",
+        "textOnly": true
       },
       {
         "hi": "क्यों?",
         "en": "Why?",
         "icon": "question",
-        "id": "conversation-why"
+        "id": "conversation-why",
+        "textOnly": true
       },
       {
         "hi": "कौन?",
         "en": "Who?",
         "icon": "user",
-        "id": "conversation-who"
+        "id": "conversation-who",
+        "textOnly": true
       },
       {
         "hi": "कितना?",
         "en": "How much?",
         "icon": "calculator",
-        "id": "conversation-how-much"
+        "id": "conversation-how-much",
+        "textOnly": true
       },
       {
         "hi": "आओ",
         "en": "Come",
         "icon": "arrow-down-left",
-        "id": "conversation-come"
+        "id": "conversation-come",
+        "textOnly": true
       },
       {
         "hi": "जाओ",
         "en": "Go",
         "icon": "arrow-up-right",
-        "id": "conversation-go"
+        "id": "conversation-go",
+        "textOnly": true
       },
       {
         "hi": "खाना खा लो",
         "en": "Go eat",
         "icon": "bowl-food",
-        "id": "conversation-go-eat"
+        "id": "conversation-go-eat",
+        "textOnly": true
       },
       {
         "hi": "बुलाओ",
@@ -127,39 +141,46 @@ const categories = [
         ],
         "sheetImage": "assets/extra-needs.png",
         "sheetGrid": 3,
-        "id": "conversation-call"
+        "id": "conversation-call",
+        "textOnly": true
       },
       {
         "hi": "लाओ",
         "en": "Bring",
         "icon": "hand",
-        "id": "conversation-bring"
+        "id": "conversation-bring",
+        "textOnly": true
       },
       {
         "hi": "रुको",
         "en": "Wait",
         "icon": "hand-palm",
-        "id": "conversation-wait"
+        "id": "conversation-wait",
+        "textOnly": true
       },
       {
         "hi": "देखो",
         "en": "Look",
         "icon": "eye",
-        "id": "conversation-look"
+        "id": "conversation-look",
+        "textOnly": true
       },
       {
         "hi": "फिर से",
         "en": "Again",
         "icon": "arrow-clockwise",
-        "id": "conversation-again"
+        "id": "conversation-again",
+        "textOnly": true
       },
       {
         "hi": "कुछ और",
         "en": "Something else",
         "icon": "dots-three",
-        "id": "conversation-something-else"
+        "id": "conversation-something-else",
+        "textOnly": true
       }
-    ]
+    ],
+    "textOnly": true
   },
   {
     "id": "tv",
@@ -173,87 +194,88 @@ const categories = [
         "hi": "आज तक",
         "en": "Aaj Tak",
         "icon": "television",
-        "image": "assets/tv/aaj-tak-full.png",
+        "image": "assets/tv/aajtak.jpg",
         "id": "tv-aaj-tak"
       },
       {
         "hi": "इंडिया टीवी",
         "en": "India TV",
         "icon": "television",
-        "image": "assets/tv/india-tv-new.png",
+        "image": "assets/tv/indiatv.jpg",
         "id": "tv-india-tv"
       },
       {
         "hi": "रिपब्लिक भारत",
         "en": "Republic Bharat",
         "icon": "television",
-        "image": "assets/tv/republic-bharat.svg",
+        "image": "assets/tv/republicbharat.jpg",
         "id": "tv-republic-bharat"
       },
       {
         "hi": "रिपब्लिक टीवी",
         "en": "Republic TV",
         "icon": "television",
-        "image": "assets/tv/republic-tv.svg",
+        "image": "assets/tv/republicworld.jpg",
         "id": "tv-republic-tv"
       },
       {
         "hi": "सीएनबीसी आवाज़",
         "en": "CNBC Awaaz",
         "icon": "television",
-        "image": "assets/tv/cnbc-awaaz.svg",
+        "image": "assets/tv/cnbcawaaz.jpg",
         "id": "tv-cnbc-awaaz"
       },
       {
         "hi": "ज़ी बिज़नेस",
         "en": "Zee Business",
         "icon": "television",
-        "image": "assets/tv/zee-business-full.png",
+        "image": "assets/tv/zeebusiness.jpg",
         "id": "tv-zee-business"
       },
       {
         "hi": "न्यूज़18 इंडिया",
         "en": "News18 India",
         "icon": "television",
-        "image": "assets/tv/news18-india-full.png",
+        "image": "assets/tv/news18india.jpg",
         "id": "tv-news18-india"
       },
       {
         "hi": "टाइम्स नाउ नवभारत",
         "en": "Times Now Navbharat",
         "icon": "television",
-        "image": "assets/tv/times-now-navbharat-new.png",
+        "image": "assets/tv/timesnownavbharat.jpg",
         "id": "tv-times-now-navbharat"
       },
       {
         "hi": "टीवी9 भारतवर्ष",
         "en": "TV9 Bharatvarsh",
         "icon": "television",
-        "image": "assets/tv/tv9-bharatvarsh-full.svg",
+        "image": "assets/tv/tv9bharatvarsh.jpg",
         "id": "tv-tv9-bharatvarsh"
       },
       {
         "hi": "विऑन",
         "en": "WION",
         "icon": "television",
-        "image": "assets/tv/wion-full.svg",
+        "image": "assets/tv/wion.jpg",
         "id": "tv-wion"
       },
       {
         "hi": "पालकी शर्मा शो",
         "en": "The Palki Sharma Show · IGR",
         "icon": "television",
-        "image": "assets/tv/palki-show.jpg",
+        "image": "assets/tv/palki-latest.jpg",
         "id": "tv-the-palki-sharma-show-igr"
       },
       {
         "hi": "यूट्यूब",
         "en": "YouTube",
         "icon": "youtube-logo",
-        "image": "assets/tv/youtube.png",
+        "image": "assets/tv/youtube.jpg",
         "id": "tv-youtube"
       }
-    ]
+    ],
+    "textOnly": false
   },
   {
     "id": "places",
@@ -264,76 +286,49 @@ const categories = [
     "ink": "#66577d",
     "items": [
       {
+        "id": "places-home",
         "hi": "घर",
         "en": "Home",
-        "icon": "house",
-        "sheet": [
-          0,
-          0
-        ],
-        "id": "places-home"
+        "textOnly": true
       },
       {
+        "id": "places-bank",
         "hi": "बैंक",
         "en": "Bank",
-        "icon": "bank",
-        "sheet": [
-          1,
-          0
-        ],
-        "id": "places-bank"
+        "textOnly": true
       },
       {
+        "id": "places-cghs",
         "hi": "सीजीएचएस",
         "en": "CGHS",
-        "icon": "first-aid-kit",
-        "sheet": [
-          2,
-          0
-        ],
-        "id": "places-cghs"
+        "textOnly": true
       },
       {
-        "hi": "अस्पताल",
-        "en": "Hospital",
-        "icon": "hospital",
-        "sheet": [
-          3,
-          0
-        ],
-        "id": "places-hospital"
+        "id": "places-max-hospital",
+        "hi": "मैक्स अस्पताल",
+        "en": "Max Hospital",
+        "textOnly": true
       },
       {
-        "hi": "ऑफ़िस",
-        "en": "Office",
-        "icon": "buildings",
-        "sheet": [
-          0,
-          1
-        ],
-        "id": "places-office"
-      },
-      {
+        "id": "places-pharmacy",
         "hi": "दवा की दुकान",
         "en": "Pharmacy",
-        "icon": "pill",
-        "sheet": [
-          1,
-          1
-        ],
-        "id": "places-pharmacy"
+        "textOnly": true
       },
       {
-        "hi": "बाज़ार",
-        "en": "Market",
-        "icon": "storefront",
-        "sheet": [
-          2,
-          1
-        ],
-        "id": "places-market"
+        "id": "places-city-plaza",
+        "hi": "सिटी प्लाज़ा",
+        "en": "City Plaza",
+        "textOnly": true
+      },
+      {
+        "id": "places-kanchanjunga-market",
+        "hi": "कंचनजंगा मार्केट",
+        "en": "Kanchanjunga Market",
+        "textOnly": true
       }
-    ]
+    ],
+    "textOnly": true
   },
   {
     "id": "body",
@@ -511,7 +506,8 @@ const categories = [
         "sheetImage": "assets/body-photos.png",
         "id": "body-burning"
       }
-    ]
+    ],
+    "textOnly": false
   },
   {
     "id": "needs",
@@ -565,7 +561,8 @@ const categories = [
         "hi": "करवट बदलो",
         "en": "Turn me",
         "icon": "arrows-left-right",
-        "id": "needs-turn-me"
+        "id": "needs-turn-me",
+        "textOnly": true
       },
       {
         "hi": "तकिया ठीक करो",
@@ -675,9 +672,11 @@ const categories = [
         "icon": "phone",
         "sheet": [
           3,
-          3
+          0
         ],
-        "id": "needs-call-nurse"
+        "id": "needs-call-nurse",
+        "sheetImage": "assets/people-roles.png",
+        "sheetGrid": 4
       },
       {
         "hi": "मदद",
@@ -691,6 +690,7 @@ const categories = [
         "sheetGrid": 3,
         "id": "needs-help"
       }
-    ]
+    ],
+    "textOnly": false
   }
 ];

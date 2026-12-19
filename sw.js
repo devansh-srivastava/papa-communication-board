@@ -1,5 +1,46 @@
-const CACHE = 'papa-board-v2';
-const CORE = ['./', './index.html', './styles.css', './cards.js', './app.js', './manifest.webmanifest', './assets/icons/phosphor.css', './assets/icons/Phosphor-Bold.woff2', ...["./assets/body/back.svg", "./assets/body/burning.svg", "./assets/body/chest.svg", "./assets/body/discomfort.svg", "./assets/body/eyes.svg", "./assets/body/feet.svg", "./assets/body/hands.svg", "./assets/body/head.svg", "./assets/body/itching.svg", "./assets/body/legs.svg", "./assets/body/pain.svg", "./assets/body/stomach.svg", "./assets/body/thigh.svg", "./assets/body/throat.svg", "./assets/tv/aaj-tak-full.png", "./assets/tv/cnbc-awaaz.svg", "./assets/tv/india-tv-new.png", "./assets/tv/news18-india-full.png", "./assets/tv/palki-show.jpg", "./assets/tv/republic-bharat.svg", "./assets/tv/republic-tv.svg", "./assets/tv/times-now-navbharat-new.png", "./assets/tv/tv9-bharatvarsh-full.svg", "./assets/tv/wion-full.svg", "./assets/tv/youtube.png", "./assets/tv/zee-business-full.png", "./assets/places-needs.png", "./assets/body-photos.png", "./assets/extra-needs.png", "./assets/app-icon-192.png", "./assets/app-icon-512.png"]];
+const CACHE = 'papa-board-v3';
+const CORE = [
+  "./",
+  "./index.html",
+  "./styles.css?v=3",
+  "./cards.js?v=3",
+  "./app.js?v=3",
+  "./manifest.webmanifest",
+  "./assets/icons/phosphor.css",
+  "./assets/icons/Phosphor-Bold.woff2",
+  "./assets/app-icon-192.png",
+  "./assets/app-icon-512.png",
+  "./assets/people-roles.png",
+  "./assets/tv/aajtak.jpg",
+  "./assets/tv/indiatv.jpg",
+  "./assets/tv/republicbharat.jpg",
+  "./assets/tv/republicworld.jpg",
+  "./assets/tv/cnbcawaaz.jpg",
+  "./assets/tv/zeebusiness.jpg",
+  "./assets/tv/news18india.jpg",
+  "./assets/tv/timesnownavbharat.jpg",
+  "./assets/tv/tv9bharatvarsh.jpg",
+  "./assets/tv/wion.jpg",
+  "./assets/tv/palki-latest.jpg",
+  "./assets/tv/youtube.jpg",
+  "./assets/body-photos.png",
+  "./assets/body/head.svg",
+  "./assets/body/eyes.svg",
+  "./assets/body/throat.svg",
+  "./assets/body/chest.svg",
+  "./assets/body/stomach.svg",
+  "./assets/body/back.svg",
+  "./assets/body/hands.svg",
+  "./assets/body/legs.svg",
+  "./assets/body/thigh.svg",
+  "./assets/body/feet.svg",
+  "./assets/body/pain.svg",
+  "./assets/body/itching.svg",
+  "./assets/body/discomfort.svg",
+  "./assets/body/burning.svg",
+  "./assets/places-needs.png",
+  "./assets/extra-needs.png"
+];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
   self.skipWaiting();

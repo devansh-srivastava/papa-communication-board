@@ -14,7 +14,7 @@ const editFamily = $('editFamily');
 const familyDialog = $('familyDialog');
 const people = categories.find(group => group.id === 'people');
 const defaultPeople = [...people.items];
-const pageSize = 6;
+function cardsPerPage() { return category?.id === "places" ? 8 : category?.textOnly ? 6 : 3; }
 const storageKey = 'papa-board-family-v1';
 let category = null;
 let page = 0;
@@ -81,6 +81,9 @@ function makeCard(card) {
   const button = document.createElement('button');
   button.className = 'card';
   button.type = 'button';
+  const textOnly = !category || card.textOnly || category.textOnly;
+  button.classList.toggle('text-card', Boolean(textOnly));
+  button.classList.toggle('home-card', !category);
   if (category) {
     const isSelected = selected.some(item => item.id === card.id);
     button.classList.toggle('selected', isSelected);
@@ -99,7 +102,8 @@ function makeCard(card) {
   const check = document.createElement('span');
   check.className = 'check';
   check.append(icon('check'));
-  button.append(makeVisual(card), hindi, english, check);
+  if (!textOnly) button.append(makeVisual(card));
+  button.append(hindi, english, check);
   button.addEventListener('click', () => {
     if (Date.now() < swipeUntil) return;
     if (category) select(card);
@@ -116,14 +120,17 @@ function render() {
   updatePeople();
   grid.replaceChildren();
   grid.classList.toggle('home', !category);
+  grid.classList.toggle('text-grid', Boolean(category?.textOnly));
+  grid.classList.toggle('places-grid', category?.id === 'places');
   back.hidden = !category;
   spacer.hidden = Boolean(category);
-  controls.hidden = !category;
+  controls.hidden = !category || category.items.length <= cardsPerPage();
   editFamily.classList.toggle('visible', !category);
-  title.textContent = category ? category.hi : 'बात करने के लिए';
+  title.textContent = category ? category.hi : 'क्या कहना है?';
   const sub = document.createElement('small');
-  sub.textContent = category ? category.en : 'Communication board';
+  sub.textContent = category ? category.en : 'What would you like to say?';
   title.append(sub);
+  const pageSize = cardsPerPage();
   const cards = category ? category.items.slice(page * pageSize, (page + 1) * pageSize) : categories;
   cards.forEach(card => grid.append(makeCard(card)));
   if (category) {
@@ -155,7 +162,9 @@ function renderSelected() {
       const english = document.createElement('small');
       english.textContent = card.en;
       labels.append(english);
-      if (card.sheet) {
+      if (card.textOnly) {
+        // Text is the complete communication cue for this card.
+      } else if (card.sheet) {
         const thumbnail = document.createElement('span');
         sheetPosition(thumbnail, card);
         chip.append(thumbnail);
@@ -167,11 +176,14 @@ function renderSelected() {
     selectedList.scrollLeft = selectedList.scrollWidth;
   }
   undo.disabled = clear.disabled = !selected.length;
+  document.querySelectorAll('[data-quick]').forEach(button => {
+    button.setAttribute('aria-pressed', String(selected.some(card => card.id === `quick-${button.dataset.quick}`)));
+  });
 }
 
 function changePage(delta) {
   if (!category) return;
-  const last = Math.ceil(category.items.length / pageSize) - 1;
+  const last = Math.ceil(category.items.length / cardsPerPage()) - 1;
   const target = Math.max(0, Math.min(last, page + delta));
   if (target !== page) {
     page = target;
@@ -276,5 +288,5 @@ $('personForm').addEventListener('submit', async event => {
 
 render();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js?v=3').catch(() => {});
 }
