@@ -56,7 +56,9 @@ function imageFor(card, compact = false) {
 function sheetPosition(element, card) {
   element.classList.add('sheet');
   if (card.sheetImage) element.style.backgroundImage = `url('${card.sheetImage}')`;
-  element.style.backgroundPosition = `${card.sheet[0] * 100 / 3}% ${card.sheet[1] * 100 / 3}%`;
+  const size = card.sheetGrid || 4;
+  element.style.backgroundSize = `${size * 100}% ${size * 100}%`;
+  element.style.backgroundPosition = `${card.sheet[0] * 100 / (size - 1)}% ${card.sheet[1] * 100 / (size - 1)}%`;
 }
 
 function makeVisual(card) {

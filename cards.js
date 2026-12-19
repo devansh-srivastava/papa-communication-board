@@ -23,12 +23,24 @@ const categories = [
         "hi": "डॉक्टर",
         "en": "Doctor",
         "icon": "stethoscope",
+        "sheet": [
+          1,
+          2
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "people-doctor"
       },
       {
         "hi": "अटेंडेंट",
         "en": "Attendant",
         "icon": "hand-heart",
+        "sheet": [
+          2,
+          2
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "people-attendant"
       },
       {
@@ -109,6 +121,12 @@ const categories = [
         "hi": "बुलाओ",
         "en": "Call",
         "icon": "phone",
+        "sheet": [
+          0,
+          2
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "conversation-call"
       },
       {
@@ -162,7 +180,7 @@ const categories = [
         "hi": "इंडिया टीवी",
         "en": "India TV",
         "icon": "television",
-        "image": "assets/tv/india-tv-full.png",
+        "image": "assets/tv/india-tv-new.png",
         "id": "tv-india-tv"
       },
       {
@@ -550,6 +568,18 @@ const categories = [
         "id": "needs-turn-me"
       },
       {
+        "hi": "तकिया ठीक करो",
+        "en": "Adjust pillow",
+        "icon": "bed",
+        "sheet": [
+          2,
+          0
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
+        "id": "needs-adjust-pillow"
+      },
+      {
         "hi": "कंबल",
         "en": "Blanket",
         "icon": "bed",
@@ -563,12 +593,24 @@ const categories = [
         "hi": "गर्मी लग रही है",
         "en": "Feeling hot",
         "icon": "thermometer-hot",
+        "sheet": [
+          0,
+          0
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "needs-feeling-hot"
       },
       {
         "hi": "ठंड लग रही है",
         "en": "Feeling cold",
         "icon": "thermometer-cold",
+        "sheet": [
+          1,
+          0
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "needs-feeling-cold"
       },
       {
@@ -586,9 +628,11 @@ const categories = [
         "en": "Urine",
         "icon": "toilet",
         "sheet": [
-          1,
-          3
+          0,
+          1
         ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "needs-urine"
       },
       {
@@ -597,8 +641,10 @@ const categories = [
         "icon": "toilet",
         "sheet": [
           1,
-          3
+          1
         ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "needs-stool"
       },
       {
@@ -615,6 +661,12 @@ const categories = [
         "hi": "सफ़ाई",
         "en": "Clean me",
         "icon": "hand-soap",
+        "sheet": [
+          2,
+          1
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "needs-clean-me"
       },
       {
@@ -631,6 +683,12 @@ const categories = [
         "hi": "मदद",
         "en": "Help",
         "icon": "hand-heart",
+        "sheet": [
+          2,
+          2
+        ],
+        "sheetImage": "assets/extra-needs.png",
+        "sheetGrid": 3,
         "id": "needs-help"
       }
     ]
